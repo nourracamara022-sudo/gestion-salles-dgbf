@@ -1,0 +1,211 @@
+
+/* Réinitialisation générale */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef3f8;
+    color: #263445;
+}
+
+/* Menu latéral */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #17365d;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.logo h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.logo p {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #d5e3f2;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px 15px;
+    margin-bottom: 9px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background 0.3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #315982;
+}
+
+.sidebar a[href="deconnexion.php"] {
+    margin-top: auto;
+    background: #24496f;
+}
+
+.sidebar a[href="deconnexion.php"]:hover {
+    background: #a83232;
+}
+
+/* Contenu principal */
+.main-content {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+/* Barre supérieure */
+.topbar {
+    background: white;
+    padding: 22px 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.topbar h1 {
+    color: #17365d;
+    font-size: 23px;
+}
+
+/* Message de bienvenue */
+.welcome {
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    color: #17365d;
+    font-size: 21px;
+}
+
+.welcome p {
+    color: #667085;
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+/* Cartes statistiques */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #315982;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    color: #667085;
+    font-size: 14px;
+    font-weight: normal;
+    margin-bottom: 18px;
+}
+
+.card p {
+    color: #17365d;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+/* Couleurs des différentes statistiques */
+.card:nth-child(1) {
+    border-left-color: #315982;
+}
+
+.card:nth-child(2) {
+    border-left-color: #e5a000;
+}
+
+.card:nth-child(3) {
+    border-left-color: #219653;
+}
+
+.card:nth-child(4) {
+    border-left-color: #d64545;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main-content {
+        margin-left: 190px;
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 500px) {
+    .sidebar {
+        width: 150px;
+        padding: 20px 10px;
+    }
+
+    .main-content {
+        margin-left: 150px;
+        padding: 15px;
+    }
+
+    .logo h2 {
+        font-size: 24px;
+    }
+
+    .logo p {
+        font-size: 9px;
+    }
+
+    .sidebar a {
+        padding: 12px 8px;
+        font-size: 12px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
